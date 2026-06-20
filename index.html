@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Go On A Date With Me? 💕</title>
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose: #FF5C8A;
+            --coral: #FF7E5F;
+            --plum: #7C3A6E;
+            --cream: #FFF6F2;
+            --gold: #FFC56B;
+            --deep: #3B0E2C;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        html,
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Poppins', system-ui, sans-serif;
+            background: linear-gradient(160deg, #3B0E2C 0%, #6B1B4D 45%, #C2436B 100%);
+            color: var(--cream);
+            overflow-x: hidden;
+        }
+        .script {
+            font-family: 'Pacifico', cursive;
+        }
+
+        /* floating blobs */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(50px);
+            opacity: 0.30;
+            z-index: 0;
+            animation: drift 16s ease-in-out infinite;
+        }
+        @keyframes drift {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(40px, -30px) scale(1.15);
+            }
+        }
+
+        .stage {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(18px);
+            border-radius: 28px;
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 500px;
+            padding: 2.2rem 1.8rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step {
+            display: none;
+            animation: fadeSlide .6s ease forwards;
+        }
+        .step.active {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            0% {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .progress-dots {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            transition: all .4s ease;
+        }
+        .dot.active {
+            background: var(--gold);
+            width: 26px;
+            border-radius: 6px;
+            box-shadow: 0 0 10px rgba(255, 197, 107, 0.7);
+        }
+        .dot.done {
+            background: var(--rose);
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, var(--rose), var(--coral));
+            color: #fff;
+            box-shadow: 0 10px 25px -6px rgba(255, 92, 138, 0.6);
+            transition: transform .25s ease, box-shadow .25s ease;
+            position: relative;
+            z-index: 20;
+        }
+        .btn-yes:hover {
+            transform: scale(1.08);
+            box-shadow: 0 16px 35px -6px rgba(255, 92, 138, 0.8);
+        }
+        .btn-yes:active {
+            transform: scale(0.96);
+        }
+
+        .btn-no {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--cream);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: top .25s ease, left .25s ease, transform .2s ease;
+            position: absolute;
+            z-index: 21;
+        }
+
+        .choice-row {
+            position: relative;
+            height: 130px;
+        }
+
+        .gold-btn {
+            background: linear-gradient(135deg, var(--gold), #ffaa5b);
+            color: var(--deep);
+            box-shadow: 0 10px 25px -6px rgba(255, 197, 107, 0.6);
+            transition: transform .25s ease, box-shadow .25s ease, opacity .25s ease;
+        }
+        .gold-btn:hover:not(:disabled) {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 16px 32px -6px rgba(255, 197, 107, 0.8);
+        }
+        .gold-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .heart-pop {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            font-size: 1.6rem;
+            animation: popFloat 1.6s ease-out forwards;
+        }
+        @keyframes popFloat {
+            0% {
+                transform: translateY(0) scale(0.4);
+                opacity: 1;
+            }
+            20% {
+                transform: translateY(-20px) scale(1.2);
+            }
+            100% {
+                transform: translateY(-160px) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            top: -5%;
+            z-index: 55;
+            pointer-events: none;
+            border-radius: 2px;
+        }
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Calendar */
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+        .cal-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.06);
+            transition: background .2s ease, transform .2s ease;
+            position: relative;
+        }
+        .cal-day:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: scale(1.05);
+        }
+        .cal-day.disabled {
+            opacity: 0.20;
+            pointer-events: none;
+        }
+        .cal-day.selected {
+            background: linear-gradient(135deg, var(--rose), var(--coral));
+            color: #fff;
+            font-weight: 600;
+            box-shadow: 0 0 14px rgba(255, 92, 138, 0.7);
+        }
+        .cal-day.today {
+            border: 1px solid var(--gold);
+        }
+        .cal-day.selected::after {
+            content: '🌸';
+            position: absolute;
+            top: -8px;
+            right: -6px;
+            font-size: 0.7rem;
+            animation: bloomIn .4s ease;
+        }
+        .cal-day.today::before {
+            content: '🎁';
+            position: absolute;
+            top: -8px;
+            left: -6px;
+            font-size: 0.6rem;
+        }
+        @keyframes bloomIn {
+            0% {
+                transform: scale(0) rotate(-30deg);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .time-chip {
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            cursor: pointer;
+            transition: all .2s ease;
+        }
+        .time-chip:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+        .time-chip.selected {
+            background: linear-gradient(135deg, var(--rose), var(--coral));
+            border-color: transparent;
+            box-shadow: 0 0 12px rgba(255, 92, 138, 0.6);
+            color: #fff;
+        }
+
+        .food-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 18px;
+            padding: 1rem 0.4rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all .25s ease;
+        }
+        .food-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.12);
+        }
+        .food-card.selected {
+            background: linear-gradient(135deg, rgba(255, 92, 138, 0.35), rgba(255, 126, 95, 0.35));
+            border-color: var(--rose);
+            box-shadow: 0 8px 24px -6px rgba(255, 92, 138, 0.5);
+            transform: translateY(-4px);
+        }
+        .food-emoji {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* Location search */
+        .loc-search-wrap {
+            position: relative;
+            width: 100%;
+        }
+        .loc-input {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+            padding: 14px 16px;
+            color: var(--cream);
+            font-size: 0.95rem;
+            width: 100%;
+            outline: none;
+            transition: all .3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+        .loc-input:focus {
+            border-color: var(--rose);
+            box-shadow: 0 0 0 3px rgba(255, 92, 138, 0.2);
+            background: rgba(255, 255, 255, 0.10);
+        }
+        .loc-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .suggestions-list {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            right: 0;
+            background: rgba(30, 10, 25, 0.92);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            max-height: 220px;
+            overflow-y: auto;
+            z-index: 30;
+            display: none;
+            padding: 4px 0;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+        }
+        .suggestions-list.show {
+            display: block;
+        }
+        .suggestion-item {
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: background .2s ease;
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+        .suggestion-item:hover {
+            background: rgba(255, 92, 138, 0.20);
+        }
+        .suggestion-item .s-icon {
+            font-size: 1.2rem;
+            opacity: 0.7;
+        }
+        .suggestion-item .s-name {
+            font-weight: 500;
+            color: #fff;
+        }
+        .suggestion-item .s-addr {
+            font-size: 0.7rem;
+            opacity: 0.5;
+            margin-left: 4px;
+        }
+        .suggestions-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        .suggestions-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .suggestions-list::-webkit-scrollbar-thumb {
+            background: var(--rose);
+            border-radius: 10px;
+        }
+
+        .ribbon-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 4px 0 14px;
+        }
+        .ribbon-divider span.line {
+            width: 40px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        }
+
+        .petal-fall {
+            position: fixed;
+            top: -8%;
+            pointer-events: none;
+            z-index: 3;
+            animation-name: petalDrop;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            opacity: 0.8;
+        }
+        @keyframes petalDrop {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(115vh) translateX(var(--pdrift, 30px)) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .summary-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            padding: 12px 16px;
+        }
+
+        .walk-track {
+            position: relative;
+            height: 50px;
+            overflow: hidden;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .walker {
+            position: absolute;
+            bottom: 8px;
+            font-size: 1.8rem;
+            animation: walk 3.5s linear infinite;
+        }
+        @keyframes walk {
+            0% {
+                left: -10%;
+            }
+            100% {
+                left: 105%;
+            }
+        }
+
+        .thankyou-box {
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04));
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 1.4rem 1.2rem;
+            margin-top: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .thankyou-box::before {
+            content: '💖';
+            position: absolute;
+            top: -12px;
+            right: -8px;
+            font-size: 3rem;
+            opacity: 0.20;
+            transform: rotate(20deg);
+        }
+        .thankyou-box::after {
+            content: '💕';
+            position: absolute;
+            bottom: -10px;
+            left: -8px;
+            font-size: 2.8rem;
+            opacity: 0.18;
+            transform: rotate(-15deg);
+        }
+        .thankyou-text {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: #fff6f2;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+            position: relative;
+            z-index: 2;
+        }
+        .thankyou-text .highlight {
+            color: var(--gold);
+        }
+        .thankyou-text .rose {
+            color: var(--rose);
+        }
+
+        .corner-flower {
+            position: absolute;
+            font-size: 1.4rem;
+            opacity: 0.8;
+            animation: sway 4s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+            pointer-events: none;
+            z-index: 5;
+        }
+        .corner-flower.tl {
+            top: -12px;
+            left: -8px;
+            animation-delay: 0s;
+        }
+        .corner-flower.tr {
+            top: -12px;
+            right: -8px;
+            animation-delay: 1.2s;
+            transform: scaleX(-1);
+        }
+        .corner-flower.br {
+            bottom: -10px;
+            right: -6px;
+            animation-delay: 2.1s;
+        }
+        @keyframes sway {
+            0%,
+            100% {
+                transform: rotate(-6deg) translateY(0);
+            }
+            50% {
+                transform: rotate(6deg) translateY(-4px);
+            }
+        }
+        .corner-flower.tr {
+            animation-name: swayR;
+        }
+        @keyframes swayR {
+            0%,
+            100% {
+                transform: scaleX(-1) rotate(-6deg) translateY(0);
+            }
+            50% {
+                transform: scaleX(-1) rotate(6deg) translateY(-4px);
+            }
+        }
+
+        .cal-wrap {
+            position: relative;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 22px;
+            padding: 18px 16px 16px;
+            overflow: visible;
+        }
+
+        .float-heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .float-heart {
+            position: absolute;
+            font-size: 1.2rem;
+            opacity: 0.08;
+            animation: floatHeart linear infinite;
+        }
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 0.05;
+            }
+            50% {
+                opacity: 0.12;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(720deg) scale(1);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 1.6rem 1.2rem;
+            }
+            .food-emoji {
+                font-size: 1.6rem;
+            }
+            .food-card {
+                padding: 0.7rem 0.2rem;
+            }
+            .cal-day {
+                font-size: 0.7rem;
+            }
+            .time-chip {
+                font-size: 0.7rem;
+                padding: 8px 10px;
+            }
+            .thankyou-text {
+                font-size: 1rem;
+            }
+            .script.text-3xl {
+                font-size: 1.6rem;
+            }
+            .script.text-2xl {
+                font-size: 1.3rem;
+            }
+            .suggestion-item {
+                font-size: 0.8rem;
+                padding: 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating hearts background -->
+    <div class="float-heart-bg" id="floatHeartBg"></div>
+
+    <!-- Blobs -->
+    <div class="blob" style="width:380px;height:380px; background:#FF5C8A; top:-100px; left:-80px;"></div>
+    <div class="blob" style="width:320px;height:320px; background:#7C3A6E; bottom:-80px; right:-60px; animation-delay:3s;"></div>
+    <div class="blob" style="width:260px;height:260px; background:#FFC56B; top:40%; left:60%; animation-delay:6s;"></div>
+
+    <div class="stage">
+        <div class="card">
+
+            <div class="progress-dots" id="progressDots">
+                <div class="dot active" data-step="1"></div>
+                <div class="dot" data-step="2"></div>
+                <div class="dot" data-step="3"></div>
+                <div class="dot" data-step="4"></div>
+                <div class="dot" data-step="5"></div>
+            </div>
+
+            <!-- ===== STEP 1 ===== -->
+            <div class="step active" id="step1">
+                <p class="text-center text-5xl mb-4 beat">💌</p>
+                <h1 class="script text-3xl md:text-4xl text-center mb-8 leading-snug">
+                    Will you go on<br>a date with me?
+                </h1>
+                <div class="choice-row flex items-center justify-center">
+                    <button id="yesBtn" class="btn-yes font-semibold text-lg px-9 py-3.5 rounded-full">Yes 💕</button>
+                    <button id="noBtn" class="btn-no font-medium text-base px-7 py-3 rounded-full">No</button>
+                </div>
+                <p class="text-center text-sm mt-8 opacity-60">psst... there's only one right answer here 😉</p>
+            </div>
+
+            <!-- ===== STEP 2 ===== -->
+            <div class="step" id="step2">
+                <p class="text-center text-5xl mb-3 beat">😍</p>
+                <h2 class="script text-3xl text-center mb-1">Wait... you actually said yes!</h2>
+                <p class="text-center opacity-80 mb-2">Best decision ever. Now — when are you free?</p>
+                <div class="ribbon-divider"><span class="line"></span><span>🌷</span><span class="line"></span></div>
+
+                <div class="cal-wrap">
+                    <span class="corner-flower tl">🌸</span>
+                    <span class="corner-flower tr">🌺</span>
+                    <span class="corner-flower br">🌼</span>
+
+                    <div class="flex items-center justify-between mb-3">
+                        <button id="prevMonth" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition text-sm">‹</button>
+                        <h3 id="monthLabel" class="font-semibold text-base flex items-center gap-2"><span>📅</span><span id="monthText"></span></h3>
+                        <button id="nextMonth" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition text-sm">›</button>
+                    </div>
+
+                    <div class="cal-grid mb-1 text-xs opacity-60 text-center">
+                        <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
+                    </div>
+                    <div class="cal-grid" id="calGrid"></div>
+                </div>
+
+                <p class="font-semibold mt-6 mb-3 text-sm opacity-80 flex items-center gap-2"><span>🎁</span> Pick a time</p>
+                <div class="flex flex-wrap gap-2" id="timeChips">
+                    <div class="time-chip" data-time="12:00 PM">12:00 PM</div>
+                    <div class="time-chip" data-time="2:00 PM">2:00 PM</div>
+                    <div class="time-chip" data-time="5:00 PM">5:00 PM</div>
+                    <div class="time-chip" data-time="7:00 PM">7:00 PM</div>
+                    <div class="time-chip" data-time="9:00 PM">9:00 PM</div>
+                </div>
+
+                <button id="toStep3" class="gold-btn font-semibold text-lg px-8 py-3.5 rounded-full w-full mt-8" disabled>Continue ✨</button>
+            </div>
+
+            <!-- ===== STEP 3 ===== -->
+            <div class="step" id="step3">
+                <p class="text-center text-5xl mb-3 beat">🍽️</p>
+                <h2 class="script text-3xl text-center mb-1">What are we feeling?</h2>
+                <p class="text-center opacity-80 mb-2">Pick something — my treat.</p>
+                <div class="ribbon-divider"><span class="line"></span><span>🌷</span><span class="line"></span></div>
+
+                <div class="grid grid-cols-4 gap-3" id="foodGrid">
+                    <div class="food-card" data-food="Pizza"><span class="food-emoji">🍕</span><span class="text-xs">Pizza</span></div>
+                    <div class="food-card" data-food="Sushi"><span class="food-emoji">🍣</span><span class="text-xs">Sushi</span></div>
+                    <div class="food-card" data-food="BBQ"><span class="food-emoji">🍖</span><span class="text-xs">BBQ</span></div>
+                    <div class="food-card" data-food="Burgers"><span class="food-emoji">🍔</span><span class="text-xs">Burgers</span></div>
+                    <div class="food-card" data-food="Italian"><span class="food-emoji">🍝</span><span class="text-xs">Italian</span></div>
+                    <div class="food-card" data-food="Desserts"><span class="food-emoji">🍰</span><span class="text-xs">Desserts</span></div>
+                    <div class="food-card" data-food="Coffee"><span class="food-emoji">☕</span><span class="text-xs">Coffee</span></div>
+                    <div class="food-card" data-food="Surprise Me"><span class="food-emoji">🎲</span><span class="text-xs">Surprise</span></div>
+                </div>
+
+                <button id="toStep4" class="gold-btn font-semibold text-lg px-8 py-3.5 rounded-full w-full mt-8" disabled>Continue ✨</button>
+            </div>
+
+            <!-- ===== STEP 4 ===== -->
+            <div class="step" id="step4">
+                <p class="text-center text-5xl mb-3 beat">📍</p>
+                <h2 class="script text-3xl text-center mb-1">Where shall we go?</h2>
+                <p class="text-center opacity-80 mb-2">Search for a place in Karachi (or anywhere)</p>
+                <div class="ribbon-divider"><span class="line"></span><span>🌷</span><span class="line"></span></div>
+
+                <div class="loc-search-wrap">
+                    <input type="text" id="locationSearch" class="loc-input" placeholder="e.g. Clifton Beach, Karachi" autocomplete="off" />
+                    <div class="suggestions-list" id="suggestionsList"></div>
+                </div>
+                <p class="text-xs opacity-50 mt-2 flex items-center gap-1"><span>🔍</span> Start typing to search places</p>
+
+                <button id="toStep5" class="gold-btn font-semibold text-lg px-8 py-3.5 rounded-full w-full mt-6" disabled>Let's lock it in 💖</button>
+            </div>
+
+            <!-- ===== STEP 5 ===== -->
+            <div class="step" id="step5">
+                <p class="text-center text-5xl mb-2 beat">🎉</p>
+                <h2 class="script text-3xl text-center mb-1">It's a date!</h2>
+                <p class="text-center opacity-80 mb-2">Everything is set — here's the plan:</p>
+                <div class="ribbon-divider"><span class="line"></span><span>🎁</span><span class="line"></span></div>
+
+                <div class="space-y-2.5 mb-4">
+                    <div class="summary-row"><span class="text-xl">📅</span><span id="sumDate" class="font-medium"></span></div>
+                    <div class="summary-row"><span class="text-xl">🕐</span><span id="sumTime" class="font-medium"></span></div>
+                    <div class="summary-row"><span class="text-xl">🍽️</span><span id="sumFood" class="font-medium"></span></div>
+                    <div class="summary-row"><span class="text-xl">📍</span><span id="sumLocation" class="font-medium"></span></div>
+                </div>
+
+                <!-- Thank You Box -->
+                <div class="thankyou-box">
+                    <div class="thankyou-text text-center">
+                        Thankkk youuu soooo mucchhh<br>
+                        <span class="highlight">meri khubsurat ankhon wale madaam.</span><br>
+                        Dekhnaaa yeh timeee hamamre life mar<br>
+                        <span class="rose">ek best memories ban jaiyegee</span> ❤️
+                    </div>
+                </div>
+
+                <div class="walk-track mt-4">
+                    <span class="walker">🚶‍♂️</span>
+                </div>
+
+                <p class="text-center script text-xl mt-3">I'm already on my way 💖</p>
+
+                <button id="restartBtn" class="gold-btn font-semibold text-base px-8 py-3 rounded-full w-full mt-4">Plan another date 🔁</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // ===== DOM refs =====
+            const steps = document.querySelectorAll('.step');
+            const dots = document.querySelectorAll('.dot');
+
+            function goToStep(n) {
+                steps.forEach(s => s.classList.remove('active'));
+                const target = document.getElementById('step' + n);
+                if (target) target.classList.add('active');
+                dots.forEach(d => {
+                    const ds = +d.dataset.step;
+                    d.classList.toggle('active', ds === n);
+                    d.classList.toggle('done', ds < n);
+                });
+            }
+
+            // ===== Floating hearts bg =====
+            const bgContainer = document.getElementById('floatHeartBg');
+            const heartEmojis = ['❤️', '💕', '💖', '💗', '💝', '✨', '🌸'];
+            for (let i = 0; i < 22; i++) {
+                const el = document.createElement('span');
+                el.className = 'float-heart';
+                el.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                el.style.left = Math.random() * 100 + '%';
+                el.style.fontSize = (0.8 + Math.random() * 1.6) + 'rem';
+                el.style.animationDuration = (12 + Math.random() * 20) + 's';
+                el.style.animationDelay = (Math.random() * 18) + 's';
+                bgContainer.appendChild(el);
+            }
+
+            // ===== Petal fall ambient =====
+            function spawnPetal() {
+                const flowers = ['🌸', '🌺', '🌼', '🌷', '💮'];
+                const p = document.createElement('div');
+                p.className = 'petal-fall';
+                p.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+                p.style.fontSize = (12 + Math.random() * 16) + 'px';
+                p.style.left = Math.random() * 100 + 'vw';
+                const dur = 8 + Math.random() * 9;
+                p.style.animationDuration = dur + 's';
+                p.style.setProperty('--pdrift', (Math.random() * 100 - 50) + 'px');
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), dur * 1000 + 500);
+            }
+            setInterval(spawnPetal, 1200);
+            for (let i = 0; i < 6; i++) setTimeout(spawnPetal, i * 350);
+
+            // ===== Confetti =====
+            function fireConfetti(count = 55) {
+                const colors = ['#FF5C8A', '#FF7E5F', '#FFC56B', '#7C3A6E', '#fff', '#f06292', '#ffab00'];
+                for (let i = 0; i < count; i++) {
+                    const c = document.createElement('div');
+                    c.className = 'confetti';
+                    const size = 5 + Math.random() * 8;
+                    c.style.width = size + 'px';
+                    c.style.height = (size * 0.45) + 'px';
+                    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    c.style.left = Math.random() * 100 + 'vw';
+                    const dur = 2 + Math.random() * 2;
+                    c.style.animation = `confettiFall ${dur}s ease-in forwards`;
+                    c.style.transform = `rotate(${Math.random()*360}deg)`;
+                    document.body.appendChild(c);
+                    setTimeout(() => c.remove(), dur * 1000 + 300);
+                }
+            }
+
+            // ===== Heart burst =====
+            function heartBurst(x, y, count = 12) {
+                const emojis = ['💖', '💕', '✨', '💗', '❤️'];
+                for (let i = 0; i < count; i++) {
+                    const h = document.createElement('div');
+                    h.className = 'heart-pop';
+                    h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    h.style.left = (x + (Math.random() * 70 - 35)) + 'px';
+                    h.style.top = (y + (Math.random() * 20 - 10)) + 'px';
+                    document.body.appendChild(h);
+                    setTimeout(() => h.remove(), 1700);
+                }
+            }
+
+            // ===== STEP 1: Yes / No =====
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const choiceRow = document.querySelector('.choice-row');
+
+            function placeNoInitial() {
+                noBtn.style.position = 'relative';
+                noBtn.style.top = '0px';
+                noBtn.style.left = '16px';
+            }
+            placeNoInitial();
+
+            function dodgeNo() {
+                const rowRect = choiceRow.getBoundingClientRect();
+                const btnW = noBtn.offsetWidth || 80,
+                    btnH = noBtn.offsetHeight || 50;
+                const maxLeft = Math.max(rowRect.width - btnW - 10, 10);
+                const maxTop = Math.max(rowRect.height - btnH - 10, 10);
+                const newLeft = Math.random() * maxLeft;
+                const newTop = Math.random() * maxTop;
+                noBtn.style.position = 'absolute';
+                noBtn.style.left = newLeft + 'px';
+                noBtn.style.top = newTop + 'px';
+            }
+
+            function isNearNo(clientX, clientY) {
+                const r = noBtn.getBoundingClientRect();
+                const cx = r.left + r.width / 2,
+                    cy = r.top + r.height / 2;
+                return Math.hypot(clientX - cx, clientY - cy) < 100;
+            }
+
+            document.addEventListener('mousemove', (e) => {
+                if (document.getElementById('step1').classList.contains('active')) {
+                    if (isNearNo(e.clientX, e.clientY)) dodgeNo();
+                }
+            });
+            noBtn.addEventListener('mouseenter', dodgeNo);
+            noBtn.addEventListener('touchstart', (e) => { e.preventDefault();
+                dodgeNo(); });
+
+            yesBtn.addEventListener('click', (e) => {
+                const rect = yesBtn.getBoundingClientRect();
+                heartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
+                fireConfetti(60);
+                setTimeout(() => goToStep(2), 650);
+            });
+
+            // ===== STEP 2: Calendar + Time =====
+            let viewDate = new Date();
+            let selectedDate = null;
+            let selectedTime = null;
+            const monthLabel = document.getElementById('monthText');
+            const calGrid = document.getElementById('calGrid');
+            const toStep3 = document.getElementById('toStep3');
+            const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+                "November", "December"
+            ];
+
+            function renderCalendar() {
+                calGrid.innerHTML = '';
+                const year = viewDate.getFullYear();
+                const month = viewDate.getMonth();
+                monthLabel.textContent = `${monthNames[month]} ${year}`;
+
+                const firstDay = new Date(year, month, 1).getDay();
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+
+                for (let i = 0; i < firstDay; i++) {
+                    const blank = document.createElement('div');
+                    calGrid.appendChild(blank);
+                }
+                for (let d = 1; d <= daysInMonth; d++) {
+                    const cell = document.createElement('div');
+                    const cellDate = new Date(year, month, d);
+                    cellDate.setHours(0, 0, 0, 0);
+                    cell.className = 'cal-day';
+                    cell.textContent = d;
+                    if (cellDate < today) cell.classList.add('disabled');
+                    if (cellDate.getTime() === today.getTime()) cell.classList.add('today');
+                    if (selectedDate && cellDate.getTime() === selectedDate.getTime()) cell.classList.add('selected');
+                    cell.addEventListener('click', () => {
+                        const r = cell.getBoundingClientRect();
+                        heartBurst(r.left + r.width / 2, r.top + r.height / 2, 8);
+                        selectedDate = cellDate;
+                        renderCalendar();
+                        checkStep2Ready();
+                    });
+                    calGrid.appendChild(cell);
+                }
+            }
+            renderCalendar();
+
+            document.getElementById('prevMonth').addEventListener('click', () => {
+                viewDate.setMonth(viewDate.getMonth() - 1);
+                renderCalendar();
+            });
+            document.getElementById('nextMonth').addEventListener('click', () => {
+                viewDate.setMonth(viewDate.getMonth() + 1);
+                renderCalendar();
+            });
+
+            document.querySelectorAll('.time-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    document.querySelectorAll('.time-chip').forEach(c => c.classList.remove('selected'));
+                    chip.classList.add('selected');
+                    selectedTime = chip.dataset.time;
+                    checkStep2Ready();
+                });
+            });
+
+            function checkStep2Ready() {
+                toStep3.disabled = !(selectedDate && selectedTime);
+            }
+
+            toStep3.addEventListener('click', () => {
+                if (toStep3.disabled) return;
+                goToStep(3);
+            });
+
+            // ===== STEP 3: Food =====
+            let selectedFood = null;
+            const toStep4 = document.getElementById('toStep4');
+            document.querySelectorAll('.food-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    document.querySelectorAll('.food-card').forEach(c => c.classList.remove('selected'));
+                    card.classList.add('selected');
+                    selectedFood = card.dataset.food;
+                    toStep4.disabled = false;
+                    const r = card.getBoundingClientRect();
+                    heartBurst(r.left + r.width / 2, r.top + r.height / 2, 6);
+                });
+            });
+
+            toStep4.addEventListener('click', () => {
+                if (toStep4.disabled) return;
+                goToStep(4);
+            });
+
+            // ===== STEP 4: Location with search =====
+            const locationSearch = document.getElementById('locationSearch');
+            const suggestionsList = document.getElementById('suggestionsList');
+            const toStep5 = document.getElementById('toStep5');
+
+            let selectedLocation = null; // will be set when a suggestion is clicked or custom typed
+            let searchTimeout = null;
+
+            function enableStep5(hasValue) {
+                toStep5.disabled = !hasValue;
+            }
+
+            // When user types, fetch suggestions
+            locationSearch.addEventListener('input', function() {
+                const query = this.value.trim();
+                if (query.length < 2) {
+                    suggestionsList.classList.remove('show');
+                    selectedLocation = null;
+                    enableStep5(false);
+                    return;
+                }
+
+                // Clear previous timeout
+                if (searchTimeout) clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    fetchSuggestions(query);
+                }, 300);
+            });
+
+            async function fetchSuggestions(query) {
+                try {
+                    const url =
+                        `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=6&countrycodes=pk&addressdetails=1`;
+                    const response = await fetch(url);
+                    const data = await response.json();
+                    renderSuggestions(data);
+                } catch (error) {
+                    console.error('Location search error:', error);
+                    suggestionsList.classList.remove('show');
+                }
+            }
+
+            function renderSuggestions(data) {
+                suggestionsList.innerHTML = '';
+                if (!data || data.length === 0) {
+                    suggestionsList.classList.remove('show');
+                    return;
+                }
+
+                data.forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'suggestion-item';
+                    const displayName = item.display_name.split(',').slice(0, 3).join(',');
+                    const icon = item.class === 'place' ? '📍' : '🏙️';
+                    div.innerHTML = `
+                        <span class="s-icon">${icon}</span>
+                        <span class="s-name">${displayName}</span>
+                        <span class="s-addr">${item.type || ''}</span>
+                    `;
+                    div.addEventListener('click', () => {
+                        // Select this location
+                        selectedLocation = displayName;
+                        locationSearch.value = displayName;
+                        suggestionsList.classList.remove('show');
+                        enableStep5(true);
+                        // trigger a little celebration
+                        const rect = locationSearch.getBoundingClientRect();
+                        heartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 8);
+                    });
+                    suggestionsList.appendChild(div);
+                });
+
+                suggestionsList.classList.add('show');
+            }
+
+            // Also allow custom text (if user types and doesn't select a suggestion)
+            locationSearch.addEventListener('blur', function() {
+                // If there is text but no selection, treat it as custom location
+                setTimeout(() => {
+                    if (this.value.trim().length > 0 && !selectedLocation) {
+                        // user typed something manually
+                        selectedLocation = this.value.trim();
+                        enableStep5(true);
+                    } else if (this.value.trim().length === 0) {
+                        selectedLocation = null;
+                        enableStep5(false);
+                    }
+                    // hide suggestions after a delay
+                    setTimeout(() => {
+                        suggestionsList.classList.remove('show');
+                    }, 200);
+                }, 150);
+            });
+
+            // Click outside to close suggestions
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.loc-search-wrap')) {
+                    suggestionsList.classList.remove('show');
+                }
+            });
+
+            // On pressing Enter, if a suggestion is visible, select the first one
+            locationSearch.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    const firstSuggestion = suggestionsList.querySelector('.suggestion-item');
+                    if (firstSuggestion) {
+                        firstSuggestion.click();
+                        e.preventDefault();
+                    } else if (locationSearch.value.trim().length > 0) {
+                        // Use custom value
+                        selectedLocation = locationSearch.value.trim();
+                        enableStep5(true);
+                        suggestionsList.classList.remove('show');
+                        e.preventDefault();
+                    }
+                }
+            });
+
+            // Step 5 button
+            toStep5.addEventListener('click', () => {
+                if (toStep5.disabled) return;
+
+                // If selectedLocation is null but input has text (should not happen, but fallback)
+                const finalLoc = selectedLocation || locationSearch.value.trim() || 'Somewhere special';
+                document.getElementById('sumDate').textContent = selectedDate.toLocaleDateString('en-US', {
+                    weekday: 'long',
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric'
+                });
+                document.getElementById('sumTime').textContent = selectedTime;
+                document.getElementById('sumFood').textContent = selectedFood;
+                document.getElementById('sumLocation').textContent = finalLoc;
+
+                goToStep(5);
+                setTimeout(() => {
+                    fireConfetti(70);
+                    setTimeout(() => fireConfetti(50), 600);
+                    setTimeout(() => fireConfetti(40), 1300);
+                }, 300);
+            });
+
+            // ===== STEP 5: Restart =====
+            document.getElementById('restartBtn').addEventListener('click', () => {
+                selectedDate = null;
+                selectedTime = null;
+                selectedFood = null;
+                selectedLocation = null;
+                locationSearch.value = '';
+                suggestionsList.classList.remove('show');
+                document.querySelectorAll('.time-chip').forEach(c => c.classList.remove('selected'));
+                document.querySelectorAll('.food-card').forEach(c => c.classList.remove('selected'));
+                toStep3.disabled = true;
+                toStep4.disabled = true;
+                toStep5.disabled = true;
+                viewDate = new Date();
+                renderCalendar();
+                placeNoInitial();
+                goToStep(1);
+                document.getElementById('sumDate').textContent = '';
+                document.getElementById('sumTime').textContent = '';
+                document.getElementById('sumFood').textContent = '';
+                document.getElementById('sumLocation').textContent = '';
+            });
+
+            // ===== Init =====
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            selectedDate = today;
+            renderCalendar();
+            const defaultChip = document.querySelector('.time-chip[data-time="7:00 PM"]');
+            if (defaultChip) {
+                defaultChip.classList.add('selected');
+                selectedTime = '7:00 PM';
+                checkStep2Ready();
+            }
+
+            console.log('💕 Date website with location search loaded!');
+        })();
+    </script>
+
+</body>
+</html>
